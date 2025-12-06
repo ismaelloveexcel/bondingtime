@@ -1,93 +1,179 @@
-import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { GlassPanel } from "@/components/common/GlassPanel";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import { loungeSession, residences, gardenBeds, pets } from "@/data/bonding";
+import { MonitorPlay, Trees, PawPrint, Sparkles, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Play, Users, ShieldAlert } from "lucide-react";
-import blueChar from "@/assets/generated_images/cute_blue_voxel_blocky_character_for_game.png";
-import redChar from "@/assets/generated_images/cute_red_voxel_blocky_character_for_game.png";
+import { cn } from "@/lib/utils";
+
+const activityCards = [
+  {
+    title: "Watch Lounge",
+    href: "/lounge",
+    meta: loungeSession.film,
+    icon: MonitorPlay,
+    accent: "from-slate-900/80 via-cyan-500/20 to-transparent",
+  },
+  {
+    title: "Garden Duel",
+    href: "/gardens",
+    meta: `${gardenBeds[0].specimen} now blooming`,
+    icon: Trees,
+    accent: "from-emerald-500/40 via-lime-500/20 to-transparent",
+  },
+  {
+    title: "Pet Lab",
+    href: "/pets",
+    meta: `${pets[0].name} unlocked aero run`,
+    icon: PawPrint,
+    accent: "from-purple-500/30 via-rose-500/30 to-transparent",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-zinc-950 bg-grid-pattern flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-blue-900/20 to-purple-900/20 pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Title Section */}
-      <motion.div
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="text-center mb-12 z-10"
-      >
-        <div className="inline-block px-4 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/50 text-yellow-400 font-mono text-sm mb-4">
-          NEW: 2 PLAYER SURVIVAL MODE
-        </div>
-        <h1 className="text-6xl md:text-7xl font-game text-white mb-4 drop-shadow-[0_4px_0_#000]">
-          BLOCKY
-          <br />
-          <span className="text-cyan-400">RUSH</span>
-        </h1>
-        <p className="text-xl text-zinc-400 font-display max-w-lg mx-auto">
-          Survive the Red Light. Don't Move when the Boss looks!
-        </p>
-      </motion.div>
-
-      {/* Character Showcase */}
-      <div className="flex gap-8 mb-16 z-10">
+    <div className="space-y-10">
+      <GlassPanel className="relative overflow-hidden rounded-[32px] border border-white/5 bg-gradient-to-br from-[#0f1116] via-[#141923] to-[#0b0d12] px-8 py-10">
         <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="relative group"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
         >
-          <div className="absolute -inset-4 bg-cyan-500/20 rounded-full blur-xl group-hover:bg-cyan-500/40 transition-all" />
-          <img src={blueChar} alt="P1" className="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-2xl" />
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-cyan-900/80 px-3 py-1 rounded text-cyan-200 font-game text-xs border border-cyan-500/50">
-            PLAYER 1
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.4em] text-white/40">Bonding Schedule</p>
+            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white lg:text-5xl">Tonight's cinematic ritual</h1>
+            <p className="mt-4 max-w-2xl text-base text-white/70">
+              A private hub for Rae & Milo: synchronized films, curated homes, competitive gardens, and sentient pets. Everything is
+              tuned for cinematic calm rather than cartoon noise.
+            </p>
+          </div>
+          <div className="rounded-3xl border border-white/10 bg-white/5 px-6 py-4 text-right">
+            <p className="text-xs font-mono uppercase tracking-[0.4em] text-white/50">Playback ETA</p>
+            <p className="text-3xl font-bold text-white">08:45 PM</p>
+            <p className="text-sm text-white/60">Solar Drift arc · 52 min</p>
           </div>
         </motion.div>
-
-        <div className="flex flex-col justify-center items-center">
-          <span className="font-game text-2xl text-white/20">VS</span>
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+          <div className="absolute -right-10 top-1/3 h-64 w-64 rounded-full bg-cyan-500/20 blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 h-40 w-40 rounded-full bg-amber-400/20 blur-3xl" />
         </div>
+      </GlassPanel>
 
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut", delay: 0.5 }}
-          className="relative group"
-        >
-          <div className="absolute -inset-4 bg-pink-500/20 rounded-full blur-xl group-hover:bg-pink-500/40 transition-all" />
-          <img src={redChar} alt="P2" className="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-2xl" />
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-pink-900/80 px-3 py-1 rounded text-pink-200 font-game text-xs border border-pink-500/50">
-            PLAYER 2
-          </div>
-        </motion.div>
+      <div className="grid gap-6 lg:grid-cols-3">
+        {activityCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Link key={card.title} href={card.href} className="no-underline">
+              <GlassPanel className="relative flex h-full flex-col gap-4 rounded-3xl border-white/5 bg-[#0a0c11]/80 px-6 py-6 transition hover:border-white/15">
+                <div className={cn("absolute inset-0 -z-10 rounded-3xl opacity-70 blur-xl bg-gradient-to-br", card.accent)} />
+                <div className="flex items-center justify-between text-white/70">
+                  <div className="flex items-center gap-3 text-sm uppercase tracking-[0.3em]">
+                    <Icon className="h-4 w-4" />
+                    <span>{card.title}</span>
+                  </div>
+                  <ArrowRight className="h-4 w-4" />
+                </div>
+                <p className="text-lg font-semibold text-white">{card.meta}</p>
+                <p className="text-xs font-mono uppercase text-white/50">Tap to enter</p>
+              </GlassPanel>
+            </Link>
+          );
+        })}
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-col gap-4 z-10 w-full max-w-md">
-        <Link href="/game">
-          <Button className="w-full h-16 text-xl voxel-btn-primary flex items-center justify-center gap-3 group">
-            <Play className="w-6 h-6 fill-current group-hover:scale-110 transition-transform" />
-            START GAME
-          </Button>
-        </Link>
-
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-zinc-900/50 p-4 rounded-xl border border-white/10 flex flex-col items-center text-center">
-            <Users className="w-6 h-6 text-cyan-400 mb-2" />
-            <span className="text-zinc-400 text-xs font-mono uppercase">Co-op Mode</span>
-            <span className="text-white font-display text-sm">Play Together</span>
-          </div>
-          <div className="bg-zinc-900/50 p-4 rounded-xl border border-white/10 flex flex-col items-center text-center">
-            <ShieldAlert className="w-6 h-6 text-red-400 mb-2" />
-            <span className="text-zinc-400 text-xs font-mono uppercase">Danger</span>
-            <span className="text-white font-display text-sm">Watch the Boss</span>
-          </div>
+      <GlassPanel className="rounded-[32px] border-white/5 bg-[#08090d]/90 px-8 py-10">
+        <SectionHeading title="Residences" meta="Curated loft presets" icon={<Sparkles className="h-4 w-4 text-white/60" />} />
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {residences.map((residence) => (
+            <div key={residence.owner} className="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-[0.3em] text-white/50">{residence.owner}'s Loft</p>
+                  <p className="text-2xl font-semibold text-white">{residence.style}</p>
+                </div>
+                <Link href="/residence" className="text-sm text-white/60 hover:text-white">
+                  View
+                </Link>
+              </div>
+              <ul className="mt-4 space-y-2 text-sm text-white/70">
+                {residence.upgrades.map((upgrade) => (
+                  <li key={upgrade} className="flex items-center gap-2 text-white/60">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                    {upgrade}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 grid grid-cols-2 gap-4 text-center">
+                <div className="rounded-2xl border border-white/10 px-4 py-3">
+                  <p className="text-xs uppercase tracking-[0.3em] text-white/50">Energy</p>
+                  <p className="text-2xl font-semibold text-white">{residence.energyScore}%</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 px-4 py-3">
+                  <p className="text-xs uppercase tracking-[0.3em] text-white/50">Comfort</p>
+                  <p className="text-2xl font-semibold text-white">{residence.comfortScore}%</p>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
+      </GlassPanel>
 
-      {/* Footer Instructions */}
-      <div className="absolute bottom-8 text-center z-10 opacity-50">
-        <p className="font-mono text-xs text-white">Controls: P1 [SPACE] • P2 [ENTER]</p>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <GlassPanel className="rounded-[32px] border-white/5 bg-[#090a0f]/90 px-6 py-8">
+          <SectionHeading title="Garden telemetry" meta="Hydroponic duel" icon={<Trees className="h-4 w-4 text-white/60" />} />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {gardenBeds.slice(0, 4).map((bed) => (
+              <div key={bed.id} className="rounded-3xl border border-white/10 bg-white/5 p-4">
+                <p className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">Bed {bed.id}</p>
+                <p className="text-lg font-semibold text-white">{bed.specimen}</p>
+                <p className="text-sm text-white/60">{bed.status}</p>
+                <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-white/60">
+                  <div className="rounded-2xl border border-white/10 px-3 py-2">
+                    Hydration
+                    <span className="block text-base font-semibold text-white">{bed.hydration}%</span>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 px-3 py-2">
+                    Nutrients
+                    <span className="block text-base font-semibold text-white">{bed.nutrients}%</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </GlassPanel>
+
+        <GlassPanel className="rounded-[32px] border-white/5 bg-[#0b0d12]/90 px-6 py-8">
+          <SectionHeading title="Pet telemetry" meta="Bonded companions" icon={<PawPrint className="h-4 w-4 text-white/60" />} />
+          <div className="mt-6 grid gap-4">
+            {pets.map((pet) => (
+              <div key={pet.name} className="rounded-3xl border border-white/10 bg-white/5 px-5 py-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{pet.species}</p>
+                    <p className="text-xl font-semibold text-white">{pet.name}</p>
+                  </div>
+                  <p className="text-sm text-white/60">{pet.status}</p>
+                </div>
+                <div className="mt-4 flex gap-4 text-xs text-white/60">
+                  {Object.entries(pet.needs).map(([key, value]) => (
+                    <div key={key} className="flex-1 rounded-2xl border border-white/10 px-3 py-2">
+                      {key}
+                      <span className="block text-base font-semibold text-white">{value}%</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-white/50">
+                  {pet.modifiers.map((mod) => (
+                    <span key={mod} className="rounded-full border border-white/10 px-3 py-1">
+                      {mod}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </GlassPanel>
       </div>
     </div>
   );
