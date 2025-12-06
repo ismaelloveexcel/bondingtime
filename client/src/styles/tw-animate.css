@@ -1,0 +1,27 @@
+@layer utilities {
+  @keyframes glitch {
+    0% {
+      text-shadow: 2px 0 #ff00c1, -2px -2px #00fff9;
+    }
+    20% {
+      text-shadow: -2px -2px #ff00c1, 2px 2px #00fff9;
+    }
+    40% {
+      text-shadow: 2px -2px #ff00c1, -2px 2px #00fff9;
+    }
+    60% {
+      text-shadow: -2px 2px #ff00c1, 2px -2px #00fff9;
+    }
+    100% {
+      text-shadow: 2px 0 #ff00c1, -2px -2px #00fff9;
+    }
+  }
+
+  .glitch-text {
+    animation: glitch 1.2s infinite;
+  }
+
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
